@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICCT Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* ==================== LOGIN PAGE ==================== */
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow: hidden;
+       background: url("IMAGES_FOLDER/LogInBG.jpg") no-repeat center center/cover;
+    }
+
+    .login-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 0;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 45px 35px;
+      width: 360px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      color: white;
+      animation: floatIn 0.8s ease;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-card h2 {
+      margin-bottom: 5px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .login-card p {
+      margin-bottom: 25px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      user-select: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 18px;
+      border-radius: 10px;
+      border: none;
+      background: #667eea;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    button:hover {
+      background: #5568d3;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(102, 126, 234, 0.6);
+    }
+
+    .response-msg {
+      color: #ffb3b3;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 16px;
+    }
+
+    .response-msg.success {
+      color: #b3ffb3;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== DASHBOARD & PAGES ==================== */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: linear-gradient(180deg, #1a1a2e, #16213e);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding-top: 30px;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      overflow-x: hidden;
+    }
+
+    .sidebar .logo {
+      padding: 30px 25px;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sidebar nav {
+      flex: 1;
+      padding: 0 20px;
+      overflow-y: auto;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 16px 20px;
+      color: #cbd5e1;
+      text-decoration: none;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      transition: 0.3s ease;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .sidebar nav a:hover {
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+
+    .sidebar nav a.active {
+      background: #667eea;
+      color: white;
+    }
+
+    .sidebar .logout-btn {
+      width: 220px !important;
+      max-width: calc(100% - 24px);
+      margin: 18px auto 24px;
+      display: block;
+      align-self: center;
+      box-sizing: border-box;
+      padding: 14px;
+      background: #ef4444;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+
+    .sidebar .logout-btn:hover {
+      background: #dc2626;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: 260px;
+      padding: 40px;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      padding: 40px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+    }
+
+    .welcome-banner h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .welcome-banner p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .announcement-admin-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .announcement-admin-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .announcement-editor {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: start;
+    }
+
+    .announcement-editor textarea {
+      min-height: 44px;
+      max-height: 120px;
+      resize: vertical;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+
+    .announcement-editor input {
+      border: 1px solid #cbd5e1;
+    }
+
+    .announcement-editor button {
+      margin-top: 0;
+      width: auto;
+      min-width: 130px;
+      padding: 10px 14px;
+    }
+
+    .announcement-admin-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .announcement-admin-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .announcement-admin-item h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .announcement-admin-item p {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+    }
+
+    .announcement-admin-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .announcement-admin-actions .mini-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .announcement-admin-actions .mini-btn.delete {
+      background: #ef4444;
+    }
+
+    .announcement-admin-actions .mini-btn.delete:hover {
+      background: #dc2626;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .icon-circle {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card p {
+      color: #64748b;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .stat-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .page-title {
+      margin-bottom: 30px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .top-controls {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 35px;
+    }
+
+    .top-controls input,
+    .top-controls select {
+      padding: 10px 16px;
+      border-radius: 30px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 14px;
+      transition: 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .top-controls input:focus,
+    .top-controls select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    }
+
+    .top-controls button {
+      width: auto;
+      margin-top: 0;
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .top-controls button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .grid-view {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 4px solid #f1f5f9;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 5px;
+    }
+
+    .card .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .card .action-buttons button {
+      flex: 1;
+      padding: 8px;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .btn-edit {
+      background: #3b82f6;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+    }
+
+    .btn-edit:hover {
+      background: #2563eb;
+    }
+
+    .btn-delete:hover {
+      background: #dc2626;
+    }
+
+    .table-view {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    }
+
+    .table-view thead {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .table-view th,
+    .table-view td {
+      padding: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .table-view tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: 0.2s;
+    }
+
+    .table-view tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .table-view img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+    }
+
+    .attendance-section-panel {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      padding: 24px;
+      min-height: 420px;
+    }
+
+    .attendance-filter-bar {
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .attendance-filter-bar select,
+    .attendance-filter-bar input {
+      width: auto;
+      min-width: 120px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f3f4f6;
+      font-size: 14px;
+      line-height: 1.2;
+      box-shadow: none;
+    }
+
+    .attendance-filter-bar #attendanceSearch {
+      min-width: 190px;
+    }
+
+    .attendance-filter-bar #attendanceDate {
+      min-width: 150px;
+      max-width: 170px;
+    }
+
+    .attendance-filter-bar select:focus,
+    .attendance-filter-bar input:focus {
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+
+    .attendance-table th,
+    .attendance-table td {
+      padding: 18px 14px;
+      font-size: 15px;
+    }
+
+    .attendance-table td small {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .attendance-table input[type="checkbox"] {
+      transform: scale(1.2);
+      pointer-events: none;
+    }
+
+    .attendance-section-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .attendance-section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+      border-color: #c7d2fe;
+    }
+
+    .attendance-section-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #ffffff;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .attendance-section-info h3 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      line-height: 1.1;
+      color: #1e293b;
+    }
+
+    .attendance-section-meta {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .attendance-section-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .student-section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .students-controls {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .students-controls input,
+    .students-controls select,
+    .students-controls button {
+      flex: 0 0 auto;
+      width: auto;
+      margin-top: 0;
+    }
+
+    .students-controls .controls-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .students-view-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: #6d5ce7;
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .students-view-btn.is-active {
+      background: #5341d7;
+    }
+
+    .teachers-controls {
+      flex-wrap: nowrap;
+      overflow: visible;
+      gap: 12px;
+    }
+
+    .teachers-controls input,
+    .teachers-controls select,
+    .teachers-controls button {
+      flex: 0 0 auto;
+      width: auto;
+      margin-top: 0;
+    }
+
+    .teachers-controls #teacherSearch {
+      width: 210px;
+    }
+
+    .teachers-controls #teacherProgramFilter {
+      width: 140px;
+    }
+
+    .teachers-controls #teacherDepartmentFilter {
+      width: 200px;
+    }
+
+    .teachers-controls #teacherSemesterFilter {
+      width: 150px;
+    }
+
+    .teachers-controls .controls-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .teacher-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      padding: 18px 14px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .teacher-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+    }
+
+    .teacher-card img {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .teacher-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .teacher-meta {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.3;
+    }
+
+    .teacher-list-wrap {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+
+    .teacher-list-table {
+      margin-top: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .teacher-list-table tbody tr {
+      cursor: pointer;
+    }
+
+    .teacher-list-table img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .teacher-photo-upload {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .teacher-photo-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .student-section-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      padding: 20px 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 120px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .student-section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+    }
+
+    .student-folder-panel {
+      margin-top: 14px;
+    }
+
+    .student-folder-header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+    }
+
+    .student-folder-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .student-folder-header .back-btn {
+      margin-bottom: 0;
+      flex: 0 0 auto;
+    }
+
+    .student-folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .student-folder-grid.list-view {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .student-profile-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      padding: 18px 14px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .student-profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+    }
+
+    .student-profile-card img {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .student-profile-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .student-profile-meta {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.3;
+    }
+
+    .student-list-wrap {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+
+    .student-list-table {
+      margin-top: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .student-list-table tbody tr {
+      cursor: pointer;
+    }
+
+    .student-list-table img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .student-section-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: #92400e;
+      flex-shrink: 0;
+    }
+
+    .student-section-info h3 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      color: #1f2937;
+      line-height: 1;
+    }
+
+    .student-section-info p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .student-section-badge {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #6366f1;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      padding: 0 8px;
+    }
+
+    .folder-card {
+      background: white;
+      border-radius: 22px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    }
+
+    .folder-icon {
+      font-size: 40px;
+    }
+
+    .folder-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: left;
+    }
+
+    .folder-count {
+      font-size: 12px;
+      color: #64748b;
+      text-align: left;
+    }
+
+    .report-viewer {
+      margin-top: 20px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      padding: 18px;
+    }
+
+    .report-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .report-viewer h2 {
+      font-size: 22px;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .report-meta {
+      font-size: 18px;
+      color: #334155;
+      margin: 0;
+      margin-left: auto;
+    }
+
+    .report-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .report-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+
+    .report-table th,
+    .report-table td {
+      font-size: 14px;
+      padding: 12px 12px;
+    }
+
+    .report-group-header td {
+      background: #e0ecff;
+      color: #1e3a8a;
+      font-weight: 700;
+      border-left: 4px solid #2563eb;
+    }
+
+    .report-group-total td {
+      background: #fff4e6;
+      color: #9a3412;
+      font-weight: 700;
+      border-left: 4px solid #f97316;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-container h2 {
+      margin-bottom: 25px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .form-buttons button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .back-btn {
+      width: auto;
+      display: inline-block;
+      margin-bottom: 20px;
+      margin-top: 0;
+      padding: 6px 12px;
+      background: #1e293b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .back-btn:hover {
+      background: #0f172a;
+    }
+
+    #attendanceBackBtn {
+      width: 110px !important;
+      min-width: 110px !important;
+      max-width: 110px !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px !important;
+      margin: 0 0 12px 0 !important;
+      border-radius: 8px !important;
+      font-size: 12px !important;
+      line-height: 1.2;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        transition: 0.3s;
+        width: 100%;
+        min-width: 100%;
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .login-card {
+        width: 90%;
+        padding: 30px 20px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-view {
+        grid-template-columns: 1fr;
+      }
+
+      .top-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-controls input,
+      .top-controls select,
+      .top-controls button {
+        width: 100%;
+      }
+
+      .attendance-filter-bar select,
+      .attendance-filter-bar input {
+        width: auto;
+        min-width: 120px;
+      }
+
+      .students-controls input,
+      .students-controls select,
+      .students-controls button {
+        width: auto;
+      }
+
+      .form-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="loginPage" class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <h2>ICCT Colleges</h2>
+      <p>Admin Portal</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+        </div>
+
+        <!-- Username: admin -->
+        <!-- Password: admin05292006 -->
+
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+            <span id="toggleAdminPassword" class="toggle-password">👁️</span>
+          </div>
+        </div>
+
+        <div class="response-msg" id="loginResponseMsg"></div>
+
+        <button type="submit">Login</button>
+
+  </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD PAGE ==================== -->
+<div id="dashboardPage" class="layout hidden">
+  <aside class="sidebar">
+    <h2 class="logo">Admin Portal</h2>
+    <nav>
+      <a href="#" onclick="navigateTo('dashboard')" class="nav-link active" data-page="dashboard">Dashboard</a>
+      <a href="#" onclick="navigateTo('students')" class="nav-link" data-page="students">Students</a>
+      <a href="#" onclick="navigateTo('teachers')" class="nav-link" data-page="teachers">Teachers</a>
+      <a href="#" onclick="navigateTo('attendance')" class="nav-link" data-page="attendance">Attendance</a>
+      <a href="#" onclick="navigateTo('announcements')" class="nav-link" data-page="announcements">Announcements</a>
+      <a href="#" onclick="navigateTo('reports')" class="nav-link" data-page="reports">Reports</a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </aside>
+
+  <main class="main-content">
+    <!-- DASHBOARD CONTENT -->
+    <div id="dashboardContent">
+      <div class="welcome-banner">
+        <h1>Welcome back, Admin 👋</h1>
+        <p>Here's your system overview for today.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="icon-circle">👥</div>
+          <p>Total Students</p>
+          <h3 id="totalStudents">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="icon-circle">👨‍🏫</div>
+          <p>Total Teachers</p>
+          <h3 id="totalTeachers">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="icon-circle">📊</div>
+          <p>Active Sessions</p>
+          <h3>12</h3>
+        </div>
+        <div class="stat-card">
+          <div class="icon-circle">⚙️</div>
+          <p>System Status</p>
+          <h3>Healthy</h3>
+        </div>
+      </div>
+      <div class="announcement-admin-card">
+        <div class="announcement-admin-title">Announcements</div>
+        <div class="announcement-editor">
+          <input type="text" id="announcementTitle" placeholder="Title (optional)">
+          <textarea id="announcementMessage" placeholder="Write announcement here..."></textarea>
+          <button type="button" id="announcementSaveBtn" onclick="saveAnnouncement()">Post Announcement</button>
+        </div>
+        <div id="adminAnnouncementList" class="announcement-admin-list"></div>
+      </div>
+    </div>
+
+    <!-- STUDENTS CONTENT -->
+    <div id="studentsContent" class="hidden">
+      <h1 class="page-title">Student Management</h1>
+      <div class="top-controls students-controls">
+        <input type="text" id="studentSearch" placeholder="Search students...">
+        <select id="studentProgramFilter">
+          <option value="">All Programs</option>
+          <option value="BSIT">BSIT</option>
+          <option value="BSCS">BSCS</option>
+          <option value="BSCE">BSCE</option>
+        </select>
+        <select id="studentYearFilter">
+          <option value="">All Year Level</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+          <option value="4th Year">4th Year</option>
+        </select>
+        <select id="studentSemesterFilter">
+          <option value="">All Semester</option>
+          <option value="1st Sem">1st Semester</option>
+          <option value="2nd Sem">2nd Semester</option>
+        </select>
+        <button onclick="navigateTo('addStudent')">+ Add Student</button>
+        <div class="controls-right">
+          <button id="studentsListViewBtn" type="button" class="students-view-btn">List</button>
+          <button id="studentsGridViewBtn" type="button" class="students-view-btn is-active">Grid</button>
+        </div>
+      </div>
+      <div id="studentsGrid" class="student-section-grid"></div>
+      <div id="studentFolderPanel" class="student-folder-panel hidden">
+        <div class="student-folder-header">
+          <button class="back-btn" onclick="closeStudentSection()">← Back to Sections</button>
+          <div id="studentFolderTitle" class="student-folder-title"></div>
+        </div>
+        <div id="studentFolderGrid" class="student-folder-grid"></div>
+      </div>
+    </div>
+
+    <!-- ADD/EDIT STUDENT CONTENT -->
+    <div id="addStudentContent" class="hidden">
+      <button class="back-btn" onclick="navigateTo('students')">← Back to Students</button>
+      <div class="form-container">
+        <h2 id="studentFormTitle">Add New Student</h2>
+        <form id="studentForm">
+          <div class="form-group">
+            <label>Student ID</label>
+            <input type="text" id="formStudentId" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="formEmail" required>
+          </div>
+
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="formFirstName" required>
+          </div>
+
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="formLastName" required>
+          </div>
+
+          <div class="form-group">
+            <label>Program</label>
+            <select id="formProgram" required>
+              <option value="">Select Program</option>
+              <option value="BSIT">BSIT</option>
+              <option value="BSCS">BSCS</option>
+              <option value="BSCE">BSCE</option>
+              <option value="BSME">BSME</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Year Level</label>
+            <select id="formYearLevel" required>
+              <option value="">Select Year</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Section</label>
+            <select id="formSection" required>
+              <option value="">Select Section</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Semester</label>
+            <select id="formSemester" required>
+              <option value="">Select Semester</option>
+              <option value="1st Sem">1st Semester</option>
+              <option value="2nd Sem">2nd Semester</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="formGender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Contact</label>
+            <input type="text" id="formContact">
+          </div>
+
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" id="formAddress">
+          </div>
+
+          <div class="form-group">
+            <label>Photo</label>
+            <div class="teacher-photo-upload">
+              <input type="file" id="formStudentPhoto" accept="image/*">
+              <img id="formStudentPhotoPreview" class="teacher-photo-preview" src="https://via.placeholder.com/200?text=Student" alt="Student Photo Preview">
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary">Save Student</button>
+            <button type="button" class="btn-secondary" onclick="navigateTo('students')">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TEACHERS CONTENT -->
+    <div id="teachersContent" class="hidden">
+      <h1 class="page-title">Teacher Management</h1>
+      <div class="top-controls teachers-controls">
+        <input type="text" id="teacherSearch" placeholder="Search teachers...">
+        <select id="teacherProgramFilter">
+          <option value="">All Programs</option>
+          <option value="BSIT">BSIT</option>
+          <option value="BSCS">BSCS</option>
+          <option value="BSCE">BSCpE</option>
+        </select>
+        <select id="teacherDepartmentFilter">
+          <option value="">All Departments</option>
+          <option value="Information Technology">Information Technology</option>  
+          <option value="Computer Engineering">Computer Engineering</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Software Engineering">Software Engineering</option>  
+        </select>
+        <button onclick="navigateTo('addTeacher')">+ Add Teacher</button>
+        <div class="controls-right">
+          <button id="teachersListViewBtn" type="button" class="students-view-btn">List</button>
+          <button id="teachersGridViewBtn" type="button" class="students-view-btn is-active">Grid</button>
+        </div>
+      </div>
+      <div id="teachersGrid" class="teacher-grid"></div>
+    </div>
+
+    <!-- ADD/EDIT TEACHER CONTENT -->
+    <div id="addTeacherContent" class="hidden">
+      <button class="back-btn" onclick="navigateTo('teachers')">← Back to Teachers</button>
+      <div class="form-container">
+        <h2 id="teacherFormTitle">Add New Teacher</h2>
+        <form id="teacherForm">
+          <div class="form-group">
+            <label>Teacher ID</label>
+            <input type="text" id="formTeacherId" required>
+          </div>
+
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="formTeacherFirstName" required>
+          </div>
+
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="formTeacherLastName" required>
+          </div>
+
+          <div class="form-group">
+            <label>Department</label>
+            <input type="text" id="formDepartment" required>
+          </div>
+
+          <div class="form-group">
+            <label>Program</label>
+            <select id="formTeacherProgram" required>
+              <option value="">Select Program</option>
+              <option value="BSIT">BSIT</option>
+              <option value="BSCS">BSCS</option>
+              <option value="BSCE">BSCpE</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Photo</label>
+            <div class="teacher-photo-upload">
+              <input type="file" id="formTeacherPhoto" accept="image/*">
+              <img id="formTeacherPhotoPreview" class="teacher-photo-preview" src="https://via.placeholder.com/200?text=Teacher" alt="Teacher Photo Preview">
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary">Save Teacher</button>
+            <button type="button" class="btn-secondary" onclick="navigateTo('teachers')">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ATTENDANCE CONTENT -->
+    <div id="attendanceContent" class="hidden">
+      <h1 class="page-title">Attendance Management</h1>
+      <div class="stats-grid" style="margin-bottom: 20px;">
+        <div class="stat-card">
+          <p>Total Students</p>
+          <h3 id="attendanceTotalStudents">0</h3>
+        </div>
+        <div class="stat-card">
+          <p>Total Present</p>
+          <h3 id="attendanceTotalPresent">0</h3>
+        </div>
+      </div>
+
+      <div id="attendanceSectionCards" class="grid-view"></div>
+
+      <div id="attendanceSectionArea" class="hidden attendance-section-panel">
+        <button id="attendanceBackBtn" class="back-btn" onclick="backToAttendanceSections()">Back</button>
+        <h2 id="attendanceSectionTitle" style="margin-bottom: 10px;"></h2>
+
+        <div class="top-controls attendance-filter-bar">
+          <input type="date" id="attendanceDate" onchange="loadAttendanceSections(true)">
+
+          <select id="filterYear" onchange="applyAttendanceFilters()">
+            <option value="">All Year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+
+          <select id="filterSemester" onchange="applyAttendanceFilters()">
+            <option value="">All Semester</option>
+            <option value="1st Sem">1st Sem</option>
+            <option value="2nd Sem">2nd Sem</option>
+            <option value="1st Semester">1st Semester</option>
+            <option value="2nd Semester">2nd Semester</option>
+          </select>
+
+          <select id="filterProgram" onchange="applyAttendanceFilters()">
+            <option value="">All Program</option>
+            <option value="BSIT">BSIT</option>
+            <option value="BSCS">BSCS</option>
+            <option value="BSCE">BSCE</option>
+          </select>
+
+          <input type="text" id="attendanceSearch" placeholder="Search student..." onkeyup="applyAttendanceFilters()">
+        </div>
+
+        <table class="table-view attendance-table">
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Student</th>
+              <th>Year Level</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Excused</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REPORTS CONTENT -->
+    <div id="reportsContent" class="hidden">
+      <h1 class="page-title">Reports</h1>
+      <div id="reportsCards" class="grid-view">
+        <div class="folder-card" onclick="generateReport('attendance')">
+          <div class="folder-icon">📊</div>
+          <div>
+            <div class="folder-title">Attendance Report</div>
+            <div class="folder-count">View attendance statistics</div>
+          </div>
+        </div>
+
+        <div class="folder-card" onclick="generateReport('students')">
+          <div class="folder-icon">🎓</div>
+          <div>
+            <div class="folder-title">Student Report</div>
+            <div class="folder-count">View student statistics</div>
+          </div>
+        </div>
+
+        <div class="folder-card" onclick="generateReport('teachers')">
+          <div class="folder-icon">👨‍🏫</div>
+          <div>
+            <div class="folder-title">Teacher Report</div>
+            <div class="folder-count">View teacher statistics</div>
+          </div>
+        </div>
+
+        <div class="folder-card" onclick="generateReport('enrollment')">
+          <div class="folder-icon">📝</div>
+          <div>
+            <div class="folder-title">Enrollment Report</div>
+            <div class="folder-count">View enrollment data</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reportViewer" class="report-viewer hidden">
+        <div class="report-header">
+          <button class="back-btn" onclick="closeReportViewer()">Back</button>
+          <h2 id="reportTitle">Attendance Report</h2>
+          <div id="reportMeta" class="report-meta"></div>
+        </div>
+        <div id="reportSummary" class="report-summary"></div>
+        <table class="table-view report-table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student ID</th>
+              <th>Section</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="announcementsContent" class="hidden">
+      <h1 class="page-title">Announcements</h1>
+      <div class="announcement-admin-card">
+        <div class="announcement-editor">
+          <input type="text" id="announcementTitlePage" placeholder="Title (optional)">
+          <textarea id="announcementMessagePage" placeholder="Write announcement here..."></textarea>
+          <button type="button" id="announcementSaveBtnPage" onclick="saveAnnouncement(true)">Post Announcement</button>
+        </div>
+        <div id="adminAnnouncementListPage" class="announcement-admin-list"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const ADMIN_API = location.protocol === "file:"
+    ? "http://localhost/portal/api_admin.php"
+    : "api_admin.php";
+  const DEFAULT_STUDENT_PHOTO = "https://via.placeholder.com/200?text=Student";
+  const DEFAULT_TEACHER_PHOTO = "https://via.placeholder.com/200?text=Teacher";
+
+  let allStudents = [];
+  let allTeachers = [];
+  let editingStudentId = null;
+  let editingTeacherId = null;
+  let attendanceSections = [];
+  let currentAttendanceSection = null;
+  let currentStudentSection = null;
+  let currentStudentSectionRows = [];
+  let currentStudentSectionView = "grid";
+  let currentTeacherView = "grid";
+  let studentPhotoData = null;
+  let teacherPhotoData = null;
+  let announcementsCache = [];
+  let editingAnnouncementId = null;
+
+  function getLocalISODate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  async function apiRequest(action, method = "GET", data = null) {
+    const options = { method, headers: {} };
+    if (data) {
+      options.headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(data);
+    }
+    const res = await fetch(`${ADMIN_API}?action=${action}`, options);
+    const raw = await res.text();
+    let json = null;
+    try {
+      json = raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      throw new Error(`Non-JSON response from server (${res.status}).`);
+    }
+    if (!json) {
+      throw new Error(`Empty response from server (${res.status}).`);
+    }
+    if (!res.ok || json.success === false) {
+      throw new Error(json.message || "Request failed");
+    }
+    return json;
+  }
+
+  function escapeHtml(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function mapStudent(s) {
+    return {
+      id: Number(s.id),
+      studentId: s.student_id || "",
+      email: s.email || "",
+      firstName: s.first_name || "",
+      lastName: s.last_name || "",
+      program: s.program || "",
+      yearLevel: s.year_level || "",
+      section: s.section || "",
+      semester: s.semester || "",
+      gender: s.gender || "",
+      contact: s.contact || "",
+      address: s.address || "",
+      photo: s.photo || DEFAULT_STUDENT_PHOTO
+    };
+  }
+
+  function mapTeacher(t) {
+    return {
+      id: Number(t.id),
+      teacherId: t.teacher_id || "",
+      firstName: t.first_name || "",
+      lastName: t.last_name || "",
+      department: t.department || "",
+      program: t.program || "",
+      photo: t.photo || DEFAULT_TEACHER_PHOTO
+    };
+  }
+
+  async function refreshStudents() {
+    const res = await apiRequest("get_all_students");
+    allStudents = (res.students || []).map(mapStudent);
+    loadStudents();
+    updateStats();
+  }
+
+  async function refreshTeachers() {
+    const res = await apiRequest("get_all_teachers");
+    allTeachers = (res.teachers || []).map(mapTeacher);
+    loadTeachers();
+    updateStats();
+  }
+
+  async function refreshAll() {
+    await Promise.all([refreshStudents(), refreshTeachers()]);
+  }
+
+  document.addEventListener("DOMContentLoaded", async function () {
+    const toggleAdminPassword = document.getElementById("toggleAdminPassword");
+    const adminPassword = document.getElementById("adminPassword");
+    if (toggleAdminPassword && adminPassword) {
+      toggleAdminPassword.addEventListener("click", function () {
+        adminPassword.type = adminPassword.type === "password" ? "text" : "password";
+      });
+    }
+
+    const attendanceDate = document.getElementById("attendanceDate");
+    if (attendanceDate && !attendanceDate.value) {
+      attendanceDate.value = getLocalISODate();
+    }
+
+    const loginForm = document.getElementById("loginForm");
+    if (loginForm) {
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const username = document.getElementById("adminUsername").value.trim();
+        const password = document.getElementById("adminPassword").value.trim();
+        const responseMsg = document.getElementById("loginResponseMsg");
+        try {
+          await apiRequest("login", "POST", { username, password });
+          localStorage.setItem("adminLoggedIn", "true");
+          showDashboard();
+          await refreshAll();
+          await loadAdminAnnouncements();
+        } catch (error) {
+          responseMsg.textContent = error.message;
+          responseMsg.classList.remove("success");
+        }
+      });
+    }
+
+    if (localStorage.getItem("adminLoggedIn") === "true") {
+      showDashboard();
+      try {
+        await refreshAll();
+        await loadAttendanceSections();
+        await loadAdminAnnouncements();
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    const studentForm = document.getElementById("studentForm");
+    if (studentForm) {
+      studentForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        await saveStudent();
+      });
+    }
+
+    const teacherForm = document.getElementById("teacherForm");
+    if (teacherForm) {
+      teacherForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        await saveTeacher();
+      });
+    }
+
+    const teacherSearch = document.getElementById("teacherSearch");
+    if (teacherSearch) {
+      teacherSearch.addEventListener("input", loadTeachers);
+    }
+    const teacherProgramFilter = document.getElementById("teacherProgramFilter");
+    if (teacherProgramFilter) {
+      teacherProgramFilter.addEventListener("change", loadTeachers);
+    }
+    const teacherDepartmentFilter = document.getElementById("teacherDepartmentFilter");
+    if (teacherDepartmentFilter) {
+      teacherDepartmentFilter.addEventListener("change", loadTeachers);
+    }
+    const teacherSemesterFilter = document.getElementById("teacherSemesterFilter");
+    if (teacherSemesterFilter) {
+      teacherSemesterFilter.addEventListener("change", loadTeachers);
+    }
+    const teachersListViewBtn = document.getElementById("teachersListViewBtn");
+    if (teachersListViewBtn) {
+      teachersListViewBtn.addEventListener("click", function () {
+        currentTeacherView = "list";
+        loadTeachers();
+      });
+    }
+    const teachersGridViewBtn = document.getElementById("teachersGridViewBtn");
+    if (teachersGridViewBtn) {
+      teachersGridViewBtn.addEventListener("click", function () {
+        currentTeacherView = "grid";
+        loadTeachers();
+      });
+    }
+    const formTeacherPhoto = document.getElementById("formTeacherPhoto");
+    if (formTeacherPhoto) {
+      formTeacherPhoto.addEventListener("change", handleTeacherPhotoUpload);
+    }
+    const formStudentPhoto = document.getElementById("formStudentPhoto");
+    if (formStudentPhoto) {
+      formStudentPhoto.addEventListener("change", handleStudentPhotoUpload);
+    }
+
+    const studentSearch = document.getElementById("studentSearch");
+    if (studentSearch) {
+      studentSearch.addEventListener("input", loadStudents);
+    }
+    const studentProgramFilter = document.getElementById("studentProgramFilter");
+    if (studentProgramFilter) {
+      studentProgramFilter.addEventListener("change", loadStudents);
+    }
+    const studentYearFilter = document.getElementById("studentYearFilter");
+    if (studentYearFilter) {
+      studentYearFilter.addEventListener("change", loadStudents);
+    }
+    const studentSemesterFilter = document.getElementById("studentSemesterFilter");
+    if (studentSemesterFilter) {
+      studentSemesterFilter.addEventListener("change", loadStudents);
+    }
+
+    const listBtn = document.getElementById("studentsListViewBtn");
+    const gridBtn = document.getElementById("studentsGridViewBtn");
+    if (listBtn) {
+      listBtn.addEventListener("click", function () {
+        currentStudentSectionView = "list";
+        applyStudentSectionViewMode();
+      });
+    }
+    if (gridBtn) {
+      gridBtn.addEventListener("click", function () {
+        currentStudentSectionView = "grid";
+        applyStudentSectionViewMode();
+      });
+    }
+  });
+
+  function showDashboard() {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("dashboardPage").classList.remove("hidden");
+    updateStats();
+    loadAdminAnnouncements().catch(console.error);
+  }
+
+  function navigateTo(page) {
+    document.getElementById("dashboardContent").classList.add("hidden");
+    document.getElementById("studentsContent").classList.add("hidden");
+    document.getElementById("addStudentContent").classList.add("hidden");
+    document.getElementById("teachersContent").classList.add("hidden");
+    document.getElementById("addTeacherContent").classList.add("hidden");
+    document.getElementById("attendanceContent").classList.add("hidden");
+    document.getElementById("announcementsContent").classList.add("hidden");
+    document.getElementById("reportsContent").classList.add("hidden");
+
+    document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+    const activeLink = document.querySelector(`[data-page="${page}"]`);
+    if (activeLink) activeLink.classList.add("active");
+
+    if (page === "dashboard") {
+      document.getElementById("dashboardContent").classList.remove("hidden");
+      updateStats();
+    } else if (page === "students") {
+      document.getElementById("studentsContent").classList.remove("hidden");
+      refreshStudents().catch(console.error);
+    } else if (page === "addStudent") {
+      document.getElementById("addStudentContent").classList.remove("hidden");
+      if (editingStudentId === null) {
+        document.getElementById("studentForm").reset();
+        document.getElementById("studentFormTitle").textContent = "Add New Student";
+        studentPhotoData = null;
+        const studentPreview = document.getElementById("formStudentPhotoPreview");
+        if (studentPreview) studentPreview.src = DEFAULT_STUDENT_PHOTO;
+        if (currentStudentSection) {
+          const sectionField = document.getElementById("formSection");
+          if (sectionField) {
+            sectionField.value = currentStudentSection;
+          }
+        }
+      }
+    } else if (page === "teachers") {
+      document.getElementById("teachersContent").classList.remove("hidden");
+      refreshTeachers().catch(console.error);
+    } else if (page === "addTeacher") {
+      document.getElementById("addTeacherContent").classList.remove("hidden");
+      if (editingTeacherId === null) {
+        document.getElementById("teacherForm").reset();
+        document.getElementById("teacherFormTitle").textContent = "Add New Teacher";
+        teacherPhotoData = null;
+        const preview = document.getElementById("formTeacherPhotoPreview");
+        if (preview) preview.src = DEFAULT_TEACHER_PHOTO;
+      }
+    } else if (page === "attendance") {
+      document.getElementById("attendanceContent").classList.remove("hidden");
+      loadAttendanceSections().catch(console.error);
+    } else if (page === "announcements") {
+      document.getElementById("announcementsContent").classList.remove("hidden");
+      loadAdminAnnouncements().catch(console.error);
+    } else if (page === "reports") {
+      document.getElementById("reportsContent").classList.remove("hidden");
+    }
+  }
+
+  function loadStudents() {
+    const grid = document.getElementById("studentsGrid");
+    grid.innerHTML = "";
+    closeStudentSection();
+
+    const search = ((document.getElementById("studentSearch") || {}).value || "").toLowerCase().trim();
+    const program = ((document.getElementById("studentProgramFilter") || {}).value || "").trim();
+    const year = ((document.getElementById("studentYearFilter") || {}).value || "").trim();
+    const semester = ((document.getElementById("studentSemesterFilter") || {}).value || "").trim();
+
+    const filtered = allStudents.filter((student) => {
+      const fullName = `${student.firstName || ""} ${student.lastName || ""}`.toLowerCase();
+      const idText = String(student.studentId || "").toLowerCase();
+      const sectionText = String(student.section || "").toLowerCase();
+      const searchOk = !search || fullName.includes(search) || idText.includes(search) || sectionText.includes(search);
+      const programOk = !program || student.program === program;
+      const yearOk = !year || student.yearLevel === year;
+      const semesterOk = !semester || student.semester === semester;
+      return searchOk && programOk && yearOk && semesterOk;
+    });
+
+    const sectionMap = {};
+    filtered.forEach((student) => {
+      const section = String(student.section || "").trim();
+      if (!section) return;
+      if (!sectionMap[section]) sectionMap[section] = [];
+      sectionMap[section].push(student);
+    });
+
+    const sections = Object.keys(sectionMap).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+    if (!sections.length) {
+      grid.innerHTML = "<p>No students found.</p>";
+      return;
+    }
+
+    sections.forEach((section) => {
+      const count = sectionMap[section].length;
+      const card = document.createElement("div");
+      card.className = "student-section-card";
+      card.onclick = () => openStudentSection(section, sectionMap[section]);
+      card.innerHTML = `
+        <div class="student-section-icon">&#128193;</div>
+        <div class="student-section-info">
+          <h3>Section ${escapeHtml(section)}</h3>
+          <p>${count} Student${count > 1 ? "s" : ""}</p>
+        </div>
+        <span class="student-section-badge">${count}</span>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function openStudentSection(section, sectionStudents) {
+    currentStudentSection = section;
+    currentStudentSectionRows = Array.isArray(sectionStudents)
+      ? sectionStudents.slice()
+      : allStudents.filter(s => String(s.section || "").trim() === String(section));
+
+    const panel = document.getElementById("studentFolderPanel");
+    const title = document.getElementById("studentFolderTitle");
+    const grid = document.getElementById("studentFolderGrid");
+    const sectionsGrid = document.getElementById("studentsGrid");
+    if (!panel || !title || !grid) return;
+
+    title.textContent = `Section ${section}`;
+    if (sectionsGrid) sectionsGrid.classList.add("hidden");
+    panel.classList.remove("hidden");
+    renderStudentSectionCards();
+    applyStudentSectionViewMode();
+  }
+
+  function closeStudentSection() {
+    currentStudentSection = null;
+    currentStudentSectionRows = [];
+    const panel = document.getElementById("studentFolderPanel");
+    const grid = document.getElementById("studentFolderGrid");
+    const title = document.getElementById("studentFolderTitle");
+    const sectionsGrid = document.getElementById("studentsGrid");
+    if (panel) panel.classList.add("hidden");
+    if (sectionsGrid) sectionsGrid.classList.remove("hidden");
+    if (grid) grid.innerHTML = "";
+    if (title) title.textContent = "";
+  }
+
+  function renderStudentSectionCards() {
+    const grid = document.getElementById("studentFolderGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    if (!currentStudentSectionRows.length) {
+      grid.innerHTML = "<p>No students in this section.</p>";
+      return;
+    }
+
+    if (currentStudentSectionView === "list") {
+      const rows = currentStudentSectionRows.map((student) => {
+        const fullName = `${student.firstName || ""} ${student.lastName || ""}`.trim();
+        return `
+          <tr onclick="editStudent(${Number(student.id)})">
+            <td>${escapeHtml(student.studentId || "")}</td>
+            <td><img src="${escapeHtml(student.photo || DEFAULT_STUDENT_PHOTO)}" alt="${escapeHtml(fullName)}"></td>
+            <td>${escapeHtml(fullName)}</td>
+            <td>${escapeHtml(student.program || "")}</td>
+            <td>${escapeHtml(student.yearLevel || "")}</td>
+            <td>${escapeHtml(student.semester || "")}</td>
+            <td>${escapeHtml(student.section || "")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      grid.innerHTML = `
+        <div class="student-list-wrap">
+          <table class="table-view student-list-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Program</th>
+                <th>Year</th>
+                <th>Semester</th>
+                <th>Section</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+      return;
+    }
+
+    currentStudentSectionRows.forEach((student) => {
+      const fullName = `${student.firstName || ""} ${student.lastName || ""}`.trim();
+      const card = document.createElement("div");
+      card.className = "student-profile-card";
+      card.onclick = () => editStudent(student.id);
+      card.innerHTML = `
+        <img src="${escapeHtml(student.photo || DEFAULT_STUDENT_PHOTO)}" alt="${escapeHtml(fullName)}">
+        <div>
+          <div class="student-profile-name">${escapeHtml(fullName)}</div>
+          <div class="student-profile-meta">${escapeHtml(student.program || "")}</div>
+          <div class="student-profile-meta">${escapeHtml(student.yearLevel || "")}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function applyStudentSectionViewMode() {
+    const panel = document.getElementById("studentFolderPanel");
+    if (!panel || panel.classList.contains("hidden")) return;
+
+    const grid = document.getElementById("studentFolderGrid");
+    const listBtn = document.getElementById("studentsListViewBtn");
+    const gridBtn = document.getElementById("studentsGridViewBtn");
+    if (!grid) return;
+
+    if (currentStudentSectionView === "list") {
+      grid.classList.add("list-view");
+      if (listBtn) listBtn.classList.add("is-active");
+      if (gridBtn) gridBtn.classList.remove("is-active");
+    } else {
+      grid.classList.remove("list-view");
+      if (gridBtn) gridBtn.classList.add("is-active");
+      if (listBtn) listBtn.classList.remove("is-active");
+    }
+
+    renderStudentSectionCards();
+  }
+
+  function loadTeachers() {
+    const grid = document.getElementById("teachersGrid");
+    grid.innerHTML = "";
+    const search = ((document.getElementById("teacherSearch") || {}).value || "").toLowerCase().trim();
+    const program = ((document.getElementById("teacherProgramFilter") || {}).value || "").trim();
+    const department = ((document.getElementById("teacherDepartmentFilter") || {}).value || "").trim();
+    const semester = ((document.getElementById("teacherSemesterFilter") || {}).value || "").trim();
+
+    const filtered = allTeachers.filter((teacher) => {
+      const fullName = `${teacher.firstName || ""} ${teacher.lastName || ""}`.toLowerCase();
+      const teacherId = String(teacher.teacherId || "").toLowerCase();
+      const searchOk = !search || fullName.includes(search) || teacherId.includes(search);
+      const programOk = !program || teacher.program === program;
+      const departmentOk = !department || teacher.department === department;
+      const semesterOk = !semester || semester === "-";
+      return searchOk && programOk && departmentOk && semesterOk;
+    });
+
+    const listBtn = document.getElementById("teachersListViewBtn");
+    const gridBtn = document.getElementById("teachersGridViewBtn");
+    if (currentTeacherView === "list") {
+      if (listBtn) listBtn.classList.add("is-active");
+      if (gridBtn) gridBtn.classList.remove("is-active");
+      const rows = filtered.map((teacher) => {
+        const fullName = `${teacher.firstName || ""} ${teacher.lastName || ""}`.trim();
+        return `
+          <tr onclick="editTeacher(${Number(teacher.id)})">
+            <td>${escapeHtml(teacher.teacherId || "")}</td>
+            <td><img src="${escapeHtml(teacher.photo || DEFAULT_TEACHER_PHOTO)}" alt="${escapeHtml(fullName)}"></td>
+            <td>${escapeHtml(fullName)}</td>
+            <td>${escapeHtml(teacher.department || "")}</td>
+            <td>${escapeHtml(teacher.program || "")}</td>
+            <td>-</td>
+          </tr>
+        `;
+      }).join("");
+      grid.innerHTML = `
+        <div class="teacher-list-wrap">
+          <table class="table-view teacher-list-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Program</th>
+              </tr>
+            </thead>
+            <tbody>${rows || "<tr><td colspan='6'>No teachers found.</td></tr>"}</tbody>
+          </table>
+        </div>
+      `;
+      return;
+    }
+
+    if (gridBtn) gridBtn.classList.add("is-active");
+    if (listBtn) listBtn.classList.remove("is-active");
+    if (!filtered.length) {
+      grid.innerHTML = "<p>No teachers found.</p>";
+      return;
+    }
+    filtered.forEach((teacher) => {
+      const fullName = `${teacher.firstName || ""} ${teacher.lastName || ""}`.trim();
+      const card = document.createElement("div");
+      card.className = "teacher-card";
+      card.onclick = () => editTeacher(teacher.id);
+      card.innerHTML = `
+        <img src="${escapeHtml(teacher.photo || DEFAULT_TEACHER_PHOTO)}" alt="${escapeHtml(fullName)}">
+        <div class="teacher-name">${escapeHtml(fullName)}</div>
+        <div class="teacher-meta">Department: ${escapeHtml(teacher.department || "")}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function editStudent(id) {
+    const student = allStudents.find(s => s.id === Number(id));
+    if (!student) return;
+
+    editingStudentId = student.id;
+    document.getElementById("formStudentId").value = student.studentId;
+    document.getElementById("formEmail").value = student.email || "";
+    document.getElementById("formFirstName").value = student.firstName;
+    document.getElementById("formLastName").value = student.lastName;
+    document.getElementById("formProgram").value = student.program;
+    document.getElementById("formYearLevel").value = student.yearLevel;
+    document.getElementById("formSection").value = student.section;
+    document.getElementById("formSemester").value = student.semester;
+    document.getElementById("formGender").value = student.gender;
+    document.getElementById("formContact").value = student.contact;
+    document.getElementById("formAddress").value = student.address;
+    studentPhotoData = (student.photo && student.photo !== DEFAULT_STUDENT_PHOTO) ? student.photo : null;
+    const studentPreview = document.getElementById("formStudentPhotoPreview");
+    if (studentPreview) studentPreview.src = student.photo || DEFAULT_STUDENT_PHOTO;
+    document.getElementById("studentFormTitle").textContent = "Edit Student";
+    navigateTo("addStudent");
+  }
+
+  async function deleteStudent(id) {
+    if (!confirm("Are you sure you want to delete this student?")) return;
+    try {
+      await apiRequest("delete_student", "POST", { id: Number(id) });
+      await refreshStudents();
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function saveStudent() {
+    const payload = {
+      studentId: document.getElementById("formStudentId").value.trim(),
+      email: document.getElementById("formEmail").value.trim(),
+      firstName: document.getElementById("formFirstName").value.trim(),
+      lastName: document.getElementById("formLastName").value.trim(),
+      program: document.getElementById("formProgram").value,
+      yearLevel: document.getElementById("formYearLevel").value,
+      section: document.getElementById("formSection").value,
+      semester: document.getElementById("formSemester").value,
+      gender: document.getElementById("formGender").value,
+      contact: document.getElementById("formContact").value.trim(),
+      address: document.getElementById("formAddress").value.trim(),
+      photo: studentPhotoData
+    };
+
+    try {
+      if (editingStudentId === null) {
+        await apiRequest("add_student", "POST", payload);
+      } else {
+        await apiRequest("update_student", "POST", { id: editingStudentId, ...payload });
+      }
+      editingStudentId = null;
+      studentPhotoData = null;
+      document.getElementById("studentForm").reset();
+      document.getElementById("studentFormTitle").textContent = "Add New Student";
+      const studentPreview = document.getElementById("formStudentPhotoPreview");
+      if (studentPreview) studentPreview.src = DEFAULT_STUDENT_PHOTO;
+      await refreshStudents();
+      navigateTo("students");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  function editTeacher(id) {
+    const teacher = allTeachers.find(t => t.id === Number(id));
+    if (!teacher) return;
+
+    editingTeacherId = teacher.id;
+    document.getElementById("formTeacherId").value = teacher.teacherId;
+    document.getElementById("formTeacherFirstName").value = teacher.firstName;
+    document.getElementById("formTeacherLastName").value = teacher.lastName;
+    document.getElementById("formDepartment").value = teacher.department;
+    document.getElementById("formTeacherProgram").value = teacher.program;
+    document.getElementById("teacherFormTitle").textContent = "Edit Teacher";
+    teacherPhotoData = teacher.photo || null;
+    const preview = document.getElementById("formTeacherPhotoPreview");
+    if (preview) preview.src = teacher.photo || DEFAULT_TEACHER_PHOTO;
+    navigateTo("addTeacher");
+  }
+
+  async function deleteTeacher(id) {
+    if (!confirm("Are you sure you want to delete this teacher?")) return;
+    try {
+      await apiRequest("delete_teacher", "POST", { id: Number(id) });
+      await refreshTeachers();
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function saveTeacher() {
+    const payload = {
+      teacherId: document.getElementById("formTeacherId").value.trim(),
+      firstName: document.getElementById("formTeacherFirstName").value.trim(),
+      lastName: document.getElementById("formTeacherLastName").value.trim(),
+      department: document.getElementById("formDepartment").value.trim(),
+      program: document.getElementById("formTeacherProgram").value,
+      photo: teacherPhotoData
+    };
+
+    try {
+      if (editingTeacherId === null) {
+        await apiRequest("add_teacher", "POST", payload);
+      } else {
+        await apiRequest("update_teacher", "POST", { id: editingTeacherId, ...payload });
+      }
+      editingTeacherId = null;
+      teacherPhotoData = null;
+      document.getElementById("teacherForm").reset();
+      document.getElementById("teacherFormTitle").textContent = "Add New Teacher";
+      const preview = document.getElementById("formTeacherPhotoPreview");
+      if (preview) preview.src = DEFAULT_TEACHER_PHOTO;
+      await refreshTeachers();
+      navigateTo("teachers");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  function handleTeacherPhotoUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      teacherPhotoData = e.target.result;
+      const preview = document.getElementById("formTeacherPhotoPreview");
+      if (preview) preview.src = teacherPhotoData;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleStudentPhotoUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      studentPhotoData = e.target.result;
+      const preview = document.getElementById("formStudentPhotoPreview");
+      if (preview) preview.src = studentPhotoData;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function getAttendanceDateValue() {
+    const dateInput = document.getElementById("attendanceDate");
+    if (!dateInput) return getLocalISODate();
+    if (!dateInput.value) {
+      dateInput.value = getLocalISODate();
+    }
+    return dateInput.value;
+  }
+
+  function formatTime(timeValue) {
+    if (!timeValue) return "-";
+    const date = new Date(`1970-01-01T${timeValue}`);
+    return date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function getSectionData(sectionName) {
+    return attendanceSections.find(sec => sec.section === sectionName) || null;
+  }
+
+  function updateAttendanceSummaryCards(totalStudents, totalPresent) {
+    const totalEl = document.getElementById("attendanceTotalStudents");
+    const presentEl = document.getElementById("attendanceTotalPresent");
+    if (totalEl) totalEl.textContent = String(totalStudents || 0);
+    if (presentEl) presentEl.textContent = String(totalPresent || 0);
+  }
+
+  function renderAttendanceSectionCards() {
+    const cardsWrap = document.getElementById("attendanceSectionCards");
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+
+    if (!attendanceSections.length) {
+      cardsWrap.innerHTML = "<p>No sections found.</p>";
+      return;
+    }
+
+    attendanceSections.forEach(sectionData => {
+      const card = document.createElement("div");
+      card.className = "attendance-section-card";
+      card.onclick = () => openAttendanceSection(sectionData.section);
+      const sectionText = String(sectionData.section || "").trim().toUpperCase();
+      card.innerHTML = `
+        <div class="attendance-section-icon">${escapeHtml(sectionText)}</div>
+        <div class="attendance-section-info">
+          <h3>Section ${escapeHtml(sectionData.section)}</h3>
+          <div class="attendance-section-meta">${sectionData.total_students || 0} student(s)</div>
+          <span class="attendance-section-badge">Present: ${sectionData.present || 0}</span>
+        </div>
+      `;
+      cardsWrap.appendChild(card);
+    });
+  }
+
+  function renderAttendanceRows(sectionName) {
+    const tbody = document.getElementById("attendanceTable");
+    if (!tbody) return;
+
+    const sectionData = getSectionData(sectionName);
+    const students = sectionData ? (sectionData.students || []) : [];
+    if (!students.length) {
+      tbody.innerHTML = "<tr><td colspan='6'>No students in this section.</td></tr>";
+      return;
+    }
+
+    tbody.innerHTML = students.map(student => {
+      const photo = student.photo || DEFAULT_STUDENT_PHOTO;
+      const fullName = `${student.first_name || ""} ${student.last_name || ""}`.trim();
+      const status = String(student.status || "");
+      return `
+        <tr
+          data-year="${escapeHtml(student.year_level || "")}"
+          data-semester="${escapeHtml(student.semester || "")}"
+          data-program="${escapeHtml(student.program || "")}"
+        >
+          <td><img src="${escapeHtml(photo)}" alt="${escapeHtml(fullName)}"></td>
+          <td>${escapeHtml(fullName)}<br><small>${escapeHtml(student.student_id || "")}</small></td>
+          <td>${escapeHtml(student.year_level || "N/A")}</td>
+          <td onclick="setAttendanceStatus(${Number(student.id)}, 'Present')">
+            <input type="checkbox" ${status === "Present" ? "checked" : ""}>
+          </td>
+          <td onclick="setAttendanceStatus(${Number(student.id)}, 'Absent')">
+            <input type="checkbox" ${status === "Absent" ? "checked" : ""}>
+          </td>
+          <td onclick="setAttendanceStatus(${Number(student.id)}, 'Excuse')">
+            <input type="checkbox" ${status === "Excuse" ? "checked" : ""}>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  async function loadAttendanceSections(preserveOpenSection = false) {
+    const date = getAttendanceDateValue();
+    const res = await apiRequest(`get_attendance_sections&date=${encodeURIComponent(date)}`);
+    attendanceSections = res.sections || [];
+    updateAttendanceSummaryCards(res.total_students || 0, res.total_present || 0);
+    renderAttendanceSectionCards();
+
+    const sectionArea = document.getElementById("attendanceSectionArea");
+    const cardsWrap = document.getElementById("attendanceSectionCards");
+
+    if (preserveOpenSection && currentAttendanceSection) {
+      const stillExists = attendanceSections.some(sec => sec.section === currentAttendanceSection);
+      if (stillExists) {
+        if (cardsWrap) cardsWrap.classList.add("hidden");
+        if (sectionArea) sectionArea.classList.remove("hidden");
+        renderAttendanceRows(currentAttendanceSection);
+        applyAttendanceFilters();
+        return;
+      }
+    }
+
+    if (sectionArea) sectionArea.classList.add("hidden");
+    if (cardsWrap) cardsWrap.classList.remove("hidden");
+    currentAttendanceSection = null;
+  }
+
+  function openAttendanceSection(sectionName) {
+    currentAttendanceSection = sectionName;
+    const title = document.getElementById("attendanceSectionTitle");
+    if (title) title.textContent = `Section ${sectionName}`;
+
+    const sectionArea = document.getElementById("attendanceSectionArea");
+    const cardsWrap = document.getElementById("attendanceSectionCards");
+    if (cardsWrap) cardsWrap.classList.add("hidden");
+    if (sectionArea) sectionArea.classList.remove("hidden");
+
+    renderAttendanceRows(sectionName);
+    applyAttendanceFilters();
+  }
+
+  function backToAttendanceSections() {
+    const sectionArea = document.getElementById("attendanceSectionArea");
+    const cardsWrap = document.getElementById("attendanceSectionCards");
+    if (sectionArea) sectionArea.classList.add("hidden");
+    if (cardsWrap) cardsWrap.classList.remove("hidden");
+    currentAttendanceSection = null;
+  }
+
+  async function setAttendanceStatus(studentId, status) {
+    const date = getAttendanceDateValue();
+    try {
+      await apiRequest("record_attendance", "POST", {
+        studentId: Number(studentId),
+        date,
+        status
+      });
+      const section = currentAttendanceSection;
+      const res = await apiRequest(`get_attendance_sections&date=${encodeURIComponent(date)}&section=${encodeURIComponent(section || "")}`);
+      const updated = (res.sections || [])[0] || null;
+      if (updated && section) {
+        attendanceSections = attendanceSections.map(sec => sec.section === section ? updated : sec);
+        renderAttendanceRows(section);
+        applyAttendanceFilters();
+      }
+      await loadAttendanceSections();
+      if (section) {
+        openAttendanceSection(section);
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  function applyAttendanceFilters() {
+    const year = (document.getElementById("filterYear") || {}).value || "";
+    const semester = (document.getElementById("filterSemester") || {}).value || "";
+    const program = (document.getElementById("filterProgram") || {}).value || "";
+    const search = ((document.getElementById("attendanceSearch") || {}).value || "").toLowerCase();
+
+    const rows = document.querySelectorAll("#attendanceTable tr");
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      const matchYear = !year || row.dataset.year === year;
+      const matchSemester = !semester || row.dataset.semester === semester;
+      const matchProgram = !program || row.dataset.program === program;
+      const matchSearch = !search || text.includes(search);
+      row.style.display = (matchYear && matchSemester && matchProgram && matchSearch) ? "" : "none";
+    });
+  }
+
+  function resetAnnouncementEditor() {
+    editingAnnouncementId = null;
+    const fieldIds = ["announcementTitle", "announcementMessage", "announcementTitlePage", "announcementMessagePage"];
+    fieldIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    const saveA = document.getElementById("announcementSaveBtn");
+    const saveB = document.getElementById("announcementSaveBtnPage");
+    if (saveA) saveA.textContent = "Post Announcement";
+    if (saveB) saveB.textContent = "Post Announcement";
+  }
+
+  function renderAdminAnnouncementRows(containerId) {
+    const host = document.getElementById(containerId);
+    if (!host) return;
+
+    if (!announcementsCache.length) {
+      host.innerHTML = "<p>No announcements yet.</p>";
+      return;
+    }
+
+    host.innerHTML = announcementsCache.map((row) => `
+      <div class="announcement-admin-item">
+        <h4>${escapeHtml(row.title || "Announcement")}</h4>
+        <p>${escapeHtml(row.message || "")}</p>
+        <div class="announcement-admin-actions">
+          <button type="button" class="mini-btn" onclick="startEditAnnouncement(${Number(row.id)})">Edit</button>
+          <button type="button" class="mini-btn delete" onclick="removeAnnouncement(${Number(row.id)})">Delete</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function loadAdminAnnouncements() {
+    const res = await apiRequest("get_announcements");
+    announcementsCache = Array.isArray(res.announcements) ? res.announcements : [];
+    renderAdminAnnouncementRows("adminAnnouncementList");
+    renderAdminAnnouncementRows("adminAnnouncementListPage");
+  }
+
+  function getAnnouncementEditorData(isPageEditor = false) {
+    const titleInput = document.getElementById(isPageEditor ? "announcementTitlePage" : "announcementTitle");
+    const messageInput = document.getElementById(isPageEditor ? "announcementMessagePage" : "announcementMessage");
+    return {
+      title: (titleInput ? titleInput.value : "").trim(),
+      message: (messageInput ? messageInput.value : "").trim()
+    };
+  }
+
+  async function saveAnnouncement(isPageEditor = false) {
+    try {
+      const payload = getAnnouncementEditorData(isPageEditor);
+      if (!payload.message) {
+        alert("Please enter an announcement message.");
+        return;
+      }
+
+      if (editingAnnouncementId) {
+        payload.id = editingAnnouncementId;
+        await apiRequest("update_announcement", "POST", payload);
+      } else {
+        await apiRequest("add_announcement", "POST", payload);
+      }
+      resetAnnouncementEditor();
+      await loadAdminAnnouncements();
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  function startEditAnnouncement(id) {
+    const row = announcementsCache.find((item) => Number(item.id) === Number(id));
+    if (!row) return;
+
+    editingAnnouncementId = Number(row.id);
+    const title = row.title || "";
+    const message = row.message || "";
+    ["announcementTitle", "announcementTitlePage"].forEach((fieldId) => {
+      const el = document.getElementById(fieldId);
+      if (el) el.value = title;
+    });
+    ["announcementMessage", "announcementMessagePage"].forEach((fieldId) => {
+      const el = document.getElementById(fieldId);
+      if (el) el.value = message;
+    });
+    const saveA = document.getElementById("announcementSaveBtn");
+    const saveB = document.getElementById("announcementSaveBtnPage");
+    if (saveA) saveA.textContent = "Update Announcement";
+    if (saveB) saveB.textContent = "Update Announcement";
+  }
+
+  async function removeAnnouncement(id) {
+    if (!confirm("Delete this announcement?")) return;
+    try {
+      await apiRequest("delete_announcement", "POST", { id: Number(id) });
+      if (editingAnnouncementId === Number(id)) {
+        resetAnnouncementEditor();
+      }
+      await loadAdminAnnouncements();
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  function updateStats() {
+    document.getElementById("totalStudents").textContent = allStudents.length;
+    document.getElementById("totalTeachers").textContent = allTeachers.length;
+  }
+
+  async function generateReport(type) {
+    if (type !== "attendance") {
+      alert("Only attendance report is implemented right now.");
+      return;
+    }
+
+    try {
+      const date = getAttendanceDateValue();
+      const res = await apiRequest(`get_report&type=attendance&date=${encodeURIComponent(date)}`);
+      const rows = res.data || [];
+      const absentRows = rows.filter((r) => String(r.status || "Absent").toLowerCase() === "absent");
+      const groups = {};
+      absentRows.forEach((r) => {
+        const section = String(r.section || "N/A");
+        const rowDate = String(r.attendance_date || res.date || date || "");
+        const key = `${section}||${rowDate}`;
+        if (!groups[key]) {
+          groups[key] = { section, date: rowDate, students: [] };
+        }
+        groups[key].students.push(r);
+      });
+
+      const sortedGroups = Object.values(groups).sort((a, b) => {
+        if (a.date === b.date) {
+          return a.section.localeCompare(b.section);
+        }
+        return a.date.localeCompare(b.date);
+      });
+
+      const tableRows = sortedGroups.map((group) => {
+        const studentRows = group.students.map((r) => `
+          <tr>
+            <td>${escapeHtml((r.first_name || "") + " " + (r.last_name || ""))}</td>
+            <td>${escapeHtml(r.student_id || "")}</td>
+            <td>${escapeHtml(group.section)}</td>
+            <td>${escapeHtml(r.status || "Absent")}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <tr class="report-group-header">
+            <td colspan="4"><strong>Section: ${escapeHtml(group.section)} | Date: ${escapeHtml(group.date)}</strong></td>
+          </tr>
+          ${studentRows}
+          <tr class="report-group-total">
+            <td colspan="4"><strong>Total Absent: ${group.students.length}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("reportTitle").textContent = "Attendance Report";
+      document.getElementById("reportMeta").textContent = `Date Filter: ${res.date || date}`;
+      document.getElementById("reportSummary").innerHTML = `
+        <div class="report-pill">Total Absent Students: <strong>${absentRows.length}</strong></div>
+      `;
+      document.getElementById("reportTableBody").innerHTML = tableRows || "<tr><td colspan='4'>No absent students for this date.</td></tr>";
+
+      document.getElementById("reportsCards").classList.add("hidden");
+      document.getElementById("reportViewer").classList.remove("hidden");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  function closeReportViewer() {
+    document.getElementById("reportViewer").classList.add("hidden");
+    document.getElementById("reportsCards").classList.remove("hidden");
+  }
+
+  function logout() {
+    localStorage.removeItem("adminLoggedIn");
+    document.getElementById("dashboardPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("loginForm").reset();
+  }
+</script>
+
+</body>
+</html>
+
+
+<!-- ADMIN PORTAL -->
+ <!-- https://reception-marijuana-dimension-great.trycloudflare.com/portal/admin_portal.html -->
